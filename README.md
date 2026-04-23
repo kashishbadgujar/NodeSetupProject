@@ -1,27 +1,153 @@
-# AS Monorepo
+# Sequelize Setup & Commands Guide
 
-## Getting started
+Sequelize CLI commands for:
 
-Run following commands to start using the repo.
+* Model generation
+* Migration generation
+* Seeder generation
+
+---
+
+## Project Setup
+
+Run all commands from project directory:
+
+```shell
+cd apps/project-management
+```
+---
+
+## 1. Generate Model + Migration
+
+```shell
+yarn sequelize-cli model:generate \
+--name <ModelName> \
+--attributes <field1>:<type>,<field2>:<type>
+```
+---
+
+## 2. Generate Migration (Separate)
+
+```shell
+yarn sequelize-cli migration:generate --name <migration-name>
+```
+---
+
+## 3. Generate Seeder
 
 ```bash
-nvm use
-yarn install
+yarn sequelize-cli seed:generate --name <seed-name>
+```
+---
+
+## 4. Run Migrations
+
+```shell
+yarn sequelize-cli db:migrate
 ```
 
-## Environment variables
+---
 
-We use [env.yml](./env.yml) file to track all the environment variables used by all the apps, libs or packages in this workspace/monorepo.
+## 5. Undo Last Migration
 
-> Remember to update the env.yml file whenever you add an environment variable to any app, lib or package.
+```shell
+yarn sequelize-cli db:migrate:undo
+```
 
-### Define environment variables
+---
 
-1. Run command: `yarn nx g @eumentis/nx-plugin:env-files` to generate `.env` files for all apps, libs and packages.
-2. Set the values for all environment variables present in the `.env` file of app that you are working on.
+## 6. Undo All Migrations
 
-## Apps and Libs
+```shell
+yarn sequelize-cli db:migrate:undo:all
+```
 
-All the apps and libs in this monorepo are documented in [APPS-LIBS.md](/DOCS/APPS-LIBS.md).
+---
 
-Please refer to it for app/lib specific documentation.
+## 7. Run Seeders
+
+```shell
+yarn sequelize-cli db:seed:all
+```
+
+---
+
+## 8. Undo Last Seeder
+
+```shell
+yarn sequelize-cli db:seed:undo
+```
+
+---
+
+## 9. Undo All Seeders
+
+```shell
+yarn sequelize-cli db:seed:undo:all
+```
+
+---
+
+## Reset Database
+
+```shell
+yarn sequelize-cli db:migrate:undo:all
+yarn sequelize-cli db:seed:undo:all
+yarn sequelize-cli db:migrate
+yarn sequelize-cli db:seed:all
+```
+
+---
+
+## Prerequisite
+
+* Ensure PostgreSQL is running
+* Check your config file:
+
+  * `config.js` OR `config.cjs`
+* Default environment used: `development`
+* Make sure DB connection is successful before running commands
+
+---
+
+## Folder Structure (Reference)
+
+```
+project-management/src
+│
+├── models/
+├── migrations/
+├── seeders/
+├── config/
+│   └── config.cjs
+│
+└── package.json
+```
+
+---
+
+## Quick Workflow
+
+1. Generate model → creates migration
+2. Run migration → creates table blocks
+3. Run seeder → Added seed data
+4. Undo if needed
+
+---
+
+## Local development 
+
+### Start postgres 
+
+Refer [README.md](/apps/backend/README.md)
+```shell
+yarn nx run backend:start:local
+```
+### Sequelize setup (If not done already) 
+
+Refer [README.md](/apps/project-management/DOCS/SEQUELIZE-SETUP.md) 
+
+### Start the development server
+```shell
+yarn nx run project-management:serve
+```
